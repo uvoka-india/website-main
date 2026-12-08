@@ -7,12 +7,12 @@ import { FAQS, ORG, SERVICES, SITE_UPDATED, TEAM } from "@/lib/site"
 export const metadata: Metadata = {
   title: "About UVOKA | LinkedIn Personal Branding Agency in Hyderabad, India",
   description:
-    "UVOKA is a LinkedIn personal branding agency in Hyderabad, India, founded by an ISB alumnus. We build LinkedIn brands for founders, executives, professionals and companies in 7+ countries.",
+    "UVOKA is a LinkedIn personal branding agency in Hyderabad, India, founded by an ISB alumnus. We build LinkedIn brands for founders, executives, professionals and companies in India, the USA, the UAE and Africa.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About UVOKA",
     description:
-      "LinkedIn personal branding agency in Hyderabad, India. 25+ clients, 50M+ organic views, 7+ countries.",
+      "LinkedIn personal branding agency in Hyderabad, India. 200+ clients across India, the USA, the UAE and Africa, 100M+ organic views.",
     url: "/about",
     type: "website",
     images: ["/homepage.png"],
@@ -62,14 +62,14 @@ export default function AboutPage() {
 
           <h2 className={h2}>Where we operate</h2>
           <p className={p}>
-            UVOKA is headquartered in {ORG.city}, India, and works remotely with clients in 7+ countries.
+            UVOKA is headquartered in {ORG.city}, India, and works remotely with clients in India, the USA, the UAE and Africa.
           </p>
 
           <h2 className={h2}>Results</h2>
           <ul className="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300 mb-4">
-            <li>25+ clients served</li>
-            <li>50 million+ organic LinkedIn views generated for clients</li>
-            <li>Clients in 7+ countries</li>
+            <li>200+ clients served</li>
+            <li>100 million+ organic LinkedIn views generated for clients</li>
+            <li>Clients in India, the USA, the UAE and Africa</li>
             <li>Guarantee: a 100% increase in LinkedIn profile impressions within 30 days</li>
           </ul>
 

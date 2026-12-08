@@ -17,7 +17,7 @@ const processList = () => PROCESS.map((s, i) => `${i + 1}. **${s.title}**: ${s.t
 
 const faqMd = (faqs: { q: string; a: string }[]) => faqs.map((f) => `### ${f.q}\n\n${f.a}\n`).join("\n")
 
-const statsList = () => STATS.map((s) => `- ${s.value} ${s.label}`).join("\n") + "\n"
+const statsList = () => STATS.map((s) => `- ${"text" in s ? s.text : `${s.value} ${s.label}`}`).join("\n") + "\n"
 
 export function homeMd() {
   return (
@@ -37,7 +37,7 @@ export function aboutMd() {
     front("About UVOKA", "/about") +
     `# About UVOKA\n\n${ORG.description}\n\n` +
     `## Who we work with\n\nC-level executives at Big4 firms, MBB consultants, chartered accountants, lawyers, VCs and founders, across fintech, risk management, real estate and B2B SaaS.\n\n` +
-    `## Where we operate\n\nHeadquartered in Hyderabad, India; we work remotely with clients in 7+ countries.\n\n` +
+    `## Where we operate\n\nHeadquartered in Hyderabad, India; we work remotely with clients in India, the USA, the UAE and Africa.\n\n` +
     `## Results\n\n${statsList()}\n` +
     `## Team\n\n` + TEAM.map((m) => `- ${m.name}, ${m.role}: ${m.linkedin}`).join("\n") + `\n\n${contact}`
   )
@@ -90,7 +90,7 @@ export function markdownFor(path: string): string | null {
 
 export function llmsTxt() {
   return (
-    `# UVOKA\n\n> ${ORG.description} UVOKA has served 25+ clients in 7+ countries, generated 50M+ organic views and guarantees a 100% increase in LinkedIn profile impressions within 30 days.\n\n` +
+    `# UVOKA\n\n> ${ORG.description} UVOKA has served 200+ clients in India, the USA, the UAE and Africa, generated 100M+ organic views and guarantees a 100% increase in LinkedIn profile impressions within 30 days.\n\n` +
     `Contact: ${ORG.email} · +91 77021 41838 · ${ORG.linkedin}\nLast updated: ${SITE_UPDATED}\n\n` +
     `## Key pages\n` +
     `- [Home](${SITE_URL}/): Overview, packages, process, results, team and FAQ ([markdown](${SITE_URL}/index.md))\n` +

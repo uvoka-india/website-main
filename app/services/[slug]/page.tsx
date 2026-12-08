@@ -72,7 +72,7 @@ export default async function ServicePage({ params }: Props) {
         ))}
         {STATS.slice(0, 3).map((x) => (
           <li key={x.label}>
-            {x.value} {x.label}
+            {"text" in x ? x.text : `${x.value} ${x.label}`}
           </li>
         ))}
       </ul>

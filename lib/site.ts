@@ -44,12 +44,12 @@ export const SERVICES: Service[] = [
     slug: "linkedin-personal-branding",
     name: "LinkedIn Personal Branding",
     description:
-      "Profile optimization, content strategy and ghostwritten LinkedIn posts for founders, executives and professionals. UVOKA has built personal brands for 25+ clients and generated 50 million+ organic views.",
+      "Profile optimization, content strategy and ghostwritten LinkedIn posts for founders, executives and professionals. UVOKA has built personal brands for 200+ clients and generated 100 million+ organic views.",
     headline: "LinkedIn Personal Branding and Ghostwriting for Founders and Executives",
     metaDescription:
-      "Done-for-you LinkedIn personal branding by UVOKA: profile optimization, content strategy, ghostwritten posts and carousels. 25+ clients, 50M+ organic views, 100% more profile impressions in 30 days, guaranteed.",
+      "Done-for-you LinkedIn personal branding by UVOKA: profile optimization, content strategy, ghostwritten posts and carousels. 200+ clients, 100M+ organic views, 100% more profile impressions in 30 days, guaranteed.",
     intro:
-      "UVOKA's LinkedIn personal branding service is a done-for-you program for founders, CXOs, consultants and professionals who want to be known for their expertise. We start with a 50-60 question onboarding call to capture your stories, optimize your headline, bio and banner within 24 hours, then build content pillars using TOFU, MOFU and BOFU frameworks. Every Monday you get a Notion board of ghostwritten posts and designed carousels in your voice, and approving them takes about 15-20 minutes a week. We track performance weekly and send a detailed analysis every month. UVOKA has built personal brands for 25+ clients, generating 50 million+ organic views, 20+ media features and an average 500% increase in impressions. We guarantee a 100% increase in your LinkedIn profile impressions within 30 days.",
+      "UVOKA's LinkedIn personal branding service is a done-for-you program for founders, CXOs, consultants and professionals who want to be known for their expertise. We start with a 50-60 question onboarding call to capture your stories, optimize your headline, bio and banner within 24 hours, then build content pillars using TOFU, MOFU and BOFU frameworks. Every Monday you get a Notion board of ghostwritten posts and designed carousels in your voice, and approving them takes about 15-20 minutes a week. We track performance weekly and send a detailed analysis every month. UVOKA has built personal brands for 200+ clients, generating 100 million+ organic views, 20+ media features and an average 500% increase in impressions. We guarantee a 100% increase in your LinkedIn profile impressions within 30 days.",
     forWho: [
       "Founders and CEOs building founder-led brands",
       "C-level executives, including leaders at Big4 firms",
@@ -67,7 +67,7 @@ export const SERVICES: Service[] = [
       "Weekly tracking and a monthly performance analysis",
     ],
     outcomes: [
-      "50 million+ organic views generated across clients",
+      "100 million+ organic views generated across clients",
       "Clients ranked in the Favikon Top 6% of LinkedIn creators in India and the UAE",
       "A client earned the LinkedIn Top Voice badge",
       "Client posts picked up by media, including Fox Story India",
@@ -193,9 +193,9 @@ export const SERVICES: Service[] = [
 ]
 
 export const STATS = [
-  { value: "50M+", label: "organic views generated for clients" },
-  { value: "25+", label: "clients served" },
-  { value: "7+", label: "countries" },
+  { value: "100M+", label: "organic views generated for clients" },
+  { value: "200+", label: "clients served" },
+  { value: "India, USA, UAE, Africa", label: "client markets", text: "Clients in India, the USA, the UAE and Africa" },
   { value: "20+", label: "media features for clients" },
   { value: "500%", label: "average increase in impressions" },
   { value: "100%", label: "guaranteed increase in profile impressions within 30 days" },
@@ -265,11 +265,11 @@ export const FAQS = [
   },
   {
     q: "Where is UVOKA based, and do you work with international clients?",
-    a: "UVOKA is based in Hyderabad, India, and works remotely with clients in 7+ countries.",
+    a: "UVOKA is based in Hyderabad, India, and works remotely with clients in India, the USA, the UAE and Africa.",
   },
   {
     q: "What results has UVOKA delivered?",
-    a: "UVOKA has served 25+ clients and generated 50 million+ organic views on LinkedIn, which has led to media features, viral posts, speaking engagements, publications and new career and business opportunities for clients.",
+    a: "UVOKA has served 200+ clients and generated 100 million+ organic views on LinkedIn, which has led to media features, viral posts, speaking engagements, publications and new career and business opportunities for clients.",
   },
   {
     q: "Is there a guarantee?",

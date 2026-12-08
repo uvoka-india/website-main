@@ -69,7 +69,7 @@ export default function ResultsSection() {
   const stats = [
     {
       icon: Eye,
-      value: 50,
+      value: 100,
       suffix: "M+",
       label: "Organic Views",
       description: "Massive reach without paid ads",

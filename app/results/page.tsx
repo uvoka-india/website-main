@@ -4,9 +4,9 @@ import { JsonLd, breadcrumbJsonLd, webPageJsonLd } from "@/components/Structured
 import { CASE_STUDIES, FAVIKON_RANKINGS, PRESS, STATS } from "@/lib/site"
 
 export const metadata: Metadata = {
-  title: "UVOKA Results and Case Studies: 50M+ Organic LinkedIn Views, Favikon Top 6% Creators | UVOKA",
+  title: "UVOKA Results and Case Studies: 100M+ Organic LinkedIn Views, Favikon Top 6% Creators | UVOKA",
   description:
-    "Results from UVOKA's LinkedIn personal branding clients: 50M+ organic views, 500% average increase in impressions, 20+ media features, a LinkedIn Top Voice badge and Favikon Top 6% creators in India and the UAE.",
+    "Results from UVOKA's LinkedIn personal branding clients: 100M+ organic views, 500% average increase in impressions, 20+ media features, a LinkedIn Top Voice badge and Favikon Top 6% creators in India and the UAE.",
   alternates: { canonical: "/results", types: { "text/markdown": "/results.md" } },
 }
 
@@ -28,8 +28,8 @@ export default function ResultsPage() {
 
       <h2 className={prose.h2}>What results does UVOKA deliver for clients?</h2>
       <p className={prose.p}>
-        UVOKA, a LinkedIn personal branding agency based in Hyderabad, India, has worked with 25+ founders, executives
-        and professionals across 7+ countries. Together, their content has generated more than 50 million organic views
+        UVOKA, a LinkedIn personal branding agency based in Hyderabad, India, has worked with 200+ founders, executives
+        and professionals across India, the USA, the UAE and Africa. Together, their content has generated more than 100 million organic views
         without paid ads, an average 500% increase in impressions and 20+ media features. Clients have been ranked among
         the Favikon Top 6% of LinkedIn creators in India and the UAE, one client earned the LinkedIn Top Voice badge, and
         client posts have been picked up by Fox Story India. UVOKA guarantees a 100% increase in LinkedIn profile

@@ -49,7 +49,7 @@ export default function ServicesSection() {
     {
       id: 1,
       title: "LinkedIn Personal Branding",
-      description: "We have built solid personal brands for 25+ clients and generated 50 million views, which led to them being featured in reputed media outlets and even going viral.",
+      description: "We have built solid personal brands for 200+ clients and generated 100 million views, which led to them being featured in reputed media outlets and even going viral.",
       icon: UserPlus,
       highlights: ["Media Features", "Viral Content", "Thought Leadership"],
       gradient: "from-[#542267] to-purple-600",

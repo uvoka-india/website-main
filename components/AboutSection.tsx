@@ -167,7 +167,7 @@ export default function AboutSection() {
               </p>
               
               <p>
-                Our team of LinkedIn experts, content creators, and digital strategists work together to transform your professional presence into a powerful business asset. We've generated over 50 million organic views for our clients and helped them secure speaking engagements, publications and career opportunities.
+                Our team of LinkedIn experts, content creators, and digital strategists work together to transform your professional presence into a powerful business asset. We've generated over 100 million organic views for our clients and helped them secure speaking engagements, publications and career opportunities.
               </p>
               
               <p className="font-medium italic">
