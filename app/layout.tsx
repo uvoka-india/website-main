@@ -5,6 +5,8 @@ import { Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/react"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { JsonLd, organizationJsonLd } from "@/components/StructuredData"
+import { SITE_URL } from "@/lib/site"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -16,14 +18,18 @@ export const metadata: Metadata = {
   creator: "UVOKA",
   publisher: "UVOKA",
   generator: 'Next.js',
-  metadataBase: new URL('https://uvoka.in'),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: '/',
+    types: {
+      'text/markdown': '/index.md',
+      'text/plain': '/llms.txt',
+    },
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://uvoka.in',
+    url: SITE_URL,
     siteName: 'UVOKA',
     title: 'UVOKA - LinkedIn Personal Branding Agency',
     description: 'We help founders, executives and companies build LinkedIn presences that lead, influence, and last. Transform your personal brand with strategic LinkedIn growth.',
@@ -72,6 +78,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <JsonLd data={organizationJsonLd()} />
         {/* Google Analytics - gtag.js */}
         <Script
           async

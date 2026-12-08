@@ -181,11 +181,17 @@ export default function AboutSection() {
               transition={{ duration: 0.2 }}
             >
               <a 
-                href="#contact" 
+                href="/#contact-section" 
                 className="inline-flex items-center px-6 py-3 rounded-full bg-[#6c2c80] text-white font-medium transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg group"
               >
                 <span>Reach Out To Us</span>
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
+              <a
+                href="/about"
+                className="ml-4 inline-flex items-center px-6 py-3 rounded-full border border-[#6c2c80] text-[#6c2c80] dark:text-purple-200 dark:border-purple-300 font-medium transition-all duration-300 hover:bg-[#6c2c80]/10"
+              >
+                More about UVOKA
               </a>
             </motion.div>
           </motion.div>

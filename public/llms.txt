@@ -1,0 +1,29 @@
+# UVOKA
+
+> UVOKA is a LinkedIn personal branding agency based in Hyderabad, India. It helps founders, executives, professionals (CAs, lawyers, consultants, VCs) and companies build LinkedIn presences that lead, influence and last, through profile optimization, content strategy, ghostwritten posts, design, community building and outreach. UVOKA has served 25+ clients in 7+ countries, generated 50M+ organic views, and guarantees a 100% increase in LinkedIn profile impressions within 30 days.
+
+Contact: srihita@uvoka.co.in · +91 77021 41838 · https://www.linkedin.com/company/uvoka/
+Last updated: 2026-12-08
+
+## Key pages
+- [Home](https://www.uvoka.in/): Services, packages, process, results, team, FAQ and contact ([markdown](https://www.uvoka.in/index.md))
+- [About UVOKA](https://www.uvoka.in/about): What UVOKA does, who it is for, where it operates, team and contact ([markdown](https://www.uvoka.in/about.md))
+- [FAQ](https://www.uvoka.in/#faq): Answers to common client questions (process, time commitment, packages, guarantee)
+
+## Services
+- LinkedIn Personal Branding: profile optimization, content strategy and ghostwritten posts for founders and executives
+- Company Branding: a company LinkedIn brand that works alongside the founder's
+- Employee Generated Content (EGC): turning employees into trusted brand voices
+- Instagram Personal Branding: reels, carousels and visual storytelling
+- Lead Generation: organic, personalized LinkedIn outreach
+- Distribution: end-to-end distribution from founder-led branding to company branding to EGC
+
+## Packages
+- 90° Essential Branding: profile optimization, content strategy, 8 content pieces/month
+- 180° Strategic Growth: adds design (banner, featured, carousels), 9 content pieces/month
+- 360° Complete Domination: adds community and network building and outreach, 13 content pieces/month
+- Add-ons: newsletter ghostwriting, website development, website copy. Pricing is quoted on request.
+
+## Optional
+- [Privacy Policy](https://www.uvoka.in/privacy-policy)
+- [Terms of Service](https://www.uvoka.in/terms-of-service)

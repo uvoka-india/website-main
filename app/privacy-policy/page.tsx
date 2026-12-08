@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <div className="relative overflow-hidden bg-gradient-to-b from-[#2a1134] via-[#542267] to-[#2a1134] min-h-screen">
+    <main className="relative overflow-hidden bg-gradient-to-b from-[#2a1134] via-[#542267] to-[#2a1134] min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         <div className="space-y-8">
           <div className="text-center mb-12">
@@ -133,6 +133,6 @@ export default function PrivacyPolicy() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   )
 }

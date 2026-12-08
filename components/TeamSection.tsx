@@ -165,6 +165,7 @@ export default function TeamSection() {
                     {/* LinkedIn Button */}
                     <a 
                       href={member.linkedin}
+                      aria-label={`Connect with ${member.name} on LinkedIn`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full py-2 flex items-center justify-center rounded-full bg-[#6c2c80] text-white font-medium transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg group"

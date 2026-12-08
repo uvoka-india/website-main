@@ -1,8 +1,14 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
 import { Linkedin, Mail, ArrowRight, ExternalLink, Shield, FileCheck } from "lucide-react"
 import Image from "next/image"
 import { motion, useInView, useAnimation } from "framer-motion"
 import { useRef, useEffect } from "react"
+import { SITE_UPDATED } from "@/lib/site"
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
 
 export default function Footer() {
   const ref = useRef<HTMLDivElement>(null);
@@ -86,8 +92,9 @@ export default function Footer() {
               variants={itemVariants}
             >
               <motion.a 
-                href="https://www.linkedin.com/company/uvoka/" 
-                target="_blank" 
+                href="https://www.linkedin.com/company/uvoka/"
+                aria-label="UVOKA on LinkedIn"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="text-purple-200 hover:text-purple-100 transition-colors"
                 whileHover={{ scale: 1.2, y: -2 }}
@@ -96,8 +103,9 @@ export default function Footer() {
               >
                 <Linkedin className="h-4 w-4 sm:h-5 sm:w-5" />
               </motion.a>
-              <motion.a 
-                href="mailto:srihita@uvoka.co.in" 
+              <motion.a
+                href="mailto:srihita@uvoka.co.in"
+                aria-label="Email UVOKA"
                 className="text-purple-200 hover:text-purple-100 transition-colors"
                 whileHover={{ scale: 1.2, y: -2 }}
                 whileTap={{ scale: 0.9 }}
@@ -115,26 +123,19 @@ export default function Footer() {
           >
             <h4 className="text-base sm:text-lg font-semibold text-purple-100 mb-4 sm:mb-6 pb-2 border-b border-purple-500/30">Navigation</h4>
             <ul className="space-y-2 sm:space-y-3">
-              <motion.li variants={linkVariants}>
-                <a href="#home" className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors">
-                  Home
-                </a>
-              </motion.li>
-              <motion.li variants={linkVariants}>
-                <a href="#services" className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors">
-                  Services
-                </a>
-              </motion.li>
-              <motion.li variants={linkVariants}>
-                <a href="#about" className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors">
-                  About
-                </a>
-              </motion.li>
-              <motion.li variants={linkVariants}>
-                <a href="#contact" className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors">
-                  Contact
-                </a>
-              </motion.li>
+              {[
+                { href: "/#home", label: "Home" },
+                { href: "/#services", label: "Services" },
+                { href: "/about", label: "About UVOKA" },
+                { href: "/#faq", label: "FAQ" },
+                { href: "/#contact-section", label: "Contact" },
+              ].map((link) => (
+                <motion.li key={link.href} variants={linkVariants}>
+                  <a href={link.href} className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors">
+                    {link.label}
+                  </a>
+                </motion.li>
+              ))}
             </ul>
           </motion.div>
           
@@ -203,12 +204,12 @@ export default function Footer() {
                 </p>
               </motion.a>
               <motion.a 
-                href="tel:7702141838" 
+                href="tel:+917702141838" 
                 className="text-purple-200 hover:text-purple-100 transition-colors block"
                 variants={linkVariants}
               >
                 <p className="text-xs text-purple-300 mb-1">Phone</p>
-                <p className="text-sm sm:text-base">7702141838</p>
+                <p className="text-sm sm:text-base">+91 77021 41838</p>
               </motion.a>
               <motion.div variants={linkVariants}>
                 <p className="text-xs text-purple-300 mb-1">Location</p>
@@ -225,7 +226,12 @@ export default function Footer() {
           initial="hidden"
           animate={controls}
         >
-          <p className="text-xs sm:text-sm text-purple-200 text-center sm:text-left">&copy; UVOKA 2025. All rights reserved.</p>
+          <p className="text-xs sm:text-sm text-purple-200 text-center sm:text-left">
+            &copy; UVOKA {SITE_UPDATED.slice(0, 4)}. All rights reserved.{" "}
+            <span className="text-purple-300">
+              Last updated <time dateTime={SITE_UPDATED}>{formatDate(SITE_UPDATED)}</time>
+            </span>
+          </p>
           <div className="flex space-x-4 sm:space-x-6 text-xs sm:text-sm text-purple-300">
             <motion.a 
               href="/privacy-policy" 

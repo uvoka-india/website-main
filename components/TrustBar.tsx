@@ -1,3 +1,5 @@
+"use client"
+
 import Image from "next/image";
 import { Award } from "lucide-react";
 import { motion, useInView, useAnimation } from "framer-motion";

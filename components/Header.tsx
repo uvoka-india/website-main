@@ -33,6 +33,8 @@ export default function Header() {
     const contactSection = document.getElementById('contact-section')
     if (contactSection) {
       contactSection.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      window.location.href = '/#contact-section'
     }
   }
 
@@ -59,7 +61,7 @@ export default function Header() {
   }
 
   return (
-    <motion.nav 
+    <motion.header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         scrolled 
           ? 'bg-white/90 dark:bg-[#6c2c80]/90 backdrop-blur-lg border-b border-gray-200/20 dark:border-[#6c2c80]/40 shadow-lg' 
@@ -69,7 +71,7 @@ export default function Header() {
       animate={{ y: 0 }}
       transition={{ duration: 0.6 }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <nav aria-label="Main navigation" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex items-center justify-between h-20 relative">
           {/* Logo */}
           <motion.div 
@@ -80,9 +82,16 @@ export default function Header() {
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.2 }}
           >
-            <button 
-              onClick={scrollToHome}
-              className="cursor-pointer hover:opacity-80 transition-opacity duration-300"
+            <a
+              href="/#home"
+              aria-label="UVOKA home"
+              onClick={(e) => {
+                if (window.location.pathname === "/") {
+                  e.preventDefault()
+                  scrollToHome()
+                }
+              }}
+              className="block cursor-pointer hover:opacity-80 transition-opacity duration-300"
             >
               <Image
                 src={logoSrc}
@@ -91,13 +100,13 @@ export default function Header() {
                 height={56}
                 className="h-[56px] w-auto object-contain"
               />
-            </button>
+            </a>
           </motion.div>
 
           {/* Center Navigation - Desktop */}
           <div className="hidden md:flex items-center space-x-10 absolute left-1/2 transform -translate-x-1/2">
             <motion.a 
-              href="#home" 
+              href="/#home" 
               className="relative flex items-center space-x-2 text-gray-700 dark:text-gray-300 hover:text-[#6c2c80] dark:hover:text-[#6c2c80] transition-colors duration-300 font-medium group"
               variants={navItemVariants}
               initial="hidden"
@@ -110,7 +119,7 @@ export default function Header() {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#6c2c80] group-hover:w-full transition-all duration-300"></span>
             </motion.a>
             <motion.a 
-              href="#services" 
+              href="/#services" 
               className="relative flex items-center space-x-2 text-gray-700 dark:text-gray-300 hover:text-[#6c2c80] dark:hover:text-[#6c2c80] transition-colors duration-300 font-medium group"
               variants={navItemVariants}
               initial="hidden"
@@ -123,7 +132,7 @@ export default function Header() {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#6c2c80] group-hover:w-full transition-all duration-300"></span>
             </motion.a>
             <motion.a 
-              href="#about-section" 
+              href="/#about-section" 
               className="relative flex items-center space-x-2 text-gray-700 dark:text-gray-300 hover:text-[#6c2c80] dark:hover:text-[#6c2c80] transition-colors duration-300 font-medium group"
               variants={navItemVariants}
               initial="hidden"
@@ -136,7 +145,7 @@ export default function Header() {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#6c2c80] group-hover:w-full transition-all duration-300"></span>
             </motion.a>
             <motion.a 
-              href="#contact-section" 
+              href="/#contact-section" 
               className="relative flex items-center space-x-2 text-gray-700 dark:text-gray-300 hover:text-[#6c2c80] dark:hover:text-[#6c2c80] transition-colors duration-300 font-medium group"
               variants={navItemVariants}
               initial="hidden"
@@ -191,6 +200,9 @@ export default function Header() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-menu"
                 className="md:hidden p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300"
               >
                 {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -202,7 +214,8 @@ export default function Header() {
         {/* Mobile Menu */}
         <AnimatePresence>
           {mobileMenuOpen && (
-            <motion.div 
+            <motion.div
+              id="mobile-menu"
               className="md:hidden absolute top-full left-0 right-0 bg-white/95 dark:bg-black/95 backdrop-blur-lg border-b border-gray-200/20 dark:border-gray-800/20 shadow-lg overflow-hidden z-50"
               variants={mobileMenuVariants}
               initial="hidden"
@@ -219,72 +232,32 @@ export default function Header() {
               }}
             >
               <div className="px-4 py-6 space-y-4">
-                <motion.div 
-                  className="flex items-center space-x-3 text-gray-700 dark:text-gray-300 hover:text-[#6c2c80] dark:hover:text-[#6c2c80] transition-colors duration-300 font-medium py-3 px-2 cursor-pointer rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
-                  onClick={() => {
-                    setMobileMenuOpen(false)
-                    setTimeout(() => {
-                      scrollToHome()
-                    }, 100)
-                  }}
-                  whileHover={{ x: 10 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Home className="h-4 w-4" />
-                  <span>Home</span>
-                </motion.div>
-                <motion.div 
-                  className="flex items-center space-x-3 text-gray-700 dark:text-gray-300 hover:text-[#6c2c80] dark:hover:text-[#6c2c80] transition-colors duration-300 font-medium py-3 px-2 cursor-pointer rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
-                  onClick={() => {
-                    setMobileMenuOpen(false)
-                    setTimeout(() => {
-                      const servicesSection = document.getElementById('services')
-                      if (servicesSection) {
-                        servicesSection.scrollIntoView({ behavior: 'smooth' })
+                {[
+                  { id: "home", label: "Home", Icon: Home },
+                  { id: "services", label: "Services", Icon: Briefcase },
+                  { id: "about-section", label: "About", Icon: Users },
+                  { id: "contact-section", label: "Contact", Icon: Mail },
+                ].map(({ id, label, Icon }) => (
+                  <motion.a
+                    key={id}
+                    href={`/#${id}`}
+                    className="flex items-center space-x-3 text-gray-700 dark:text-gray-300 hover:text-[#6c2c80] dark:hover:text-[#6c2c80] transition-colors duration-300 font-medium py-3 px-2 cursor-pointer rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+                    onClick={(e) => {
+                      setMobileMenuOpen(false)
+                      const section = document.getElementById(id)
+                      if (section) {
+                        e.preventDefault()
+                        setTimeout(() => section.scrollIntoView({ behavior: "smooth" }), 100)
                       }
-                    }, 100)
-                  }}
-                  whileHover={{ x: 10 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Briefcase className="h-4 w-4" />
-                  <span>Services</span>
-                </motion.div>
-                <motion.div 
-                  className="flex items-center space-x-3 text-gray-700 dark:text-gray-300 hover:text-[#6c2c80] dark:hover:text-[#6c2c80] transition-colors duration-300 font-medium py-3 px-2 cursor-pointer rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
-                  onClick={() => {
-                    setMobileMenuOpen(false)
-                    setTimeout(() => {
-                      const aboutSection = document.getElementById('about-section')
-                      if (aboutSection) {
-                        aboutSection.scrollIntoView({ behavior: 'smooth' })
-                      }
-                    }, 100)
-                  }}
-                  whileHover={{ x: 10 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Users className="h-4 w-4" />
-                  <span>About</span>
-                </motion.div>
-                <motion.div 
-                  className="flex items-center space-x-3 text-gray-700 dark:text-gray-300 hover:text-[#6c2c80] dark:hover:text-[#6c2c80] transition-colors duration-300 font-medium py-3 px-2 cursor-pointer rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
-                  onClick={() => {
-                    setMobileMenuOpen(false)
-                    setTimeout(() => {
-                      scrollToContact()
-                    }, 100)
-                  }}
-                  whileHover={{ x: 10 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Mail className="h-4 w-4" />
-                  <span>Contact</span>
-                </motion.div>
+                    }}
+                    whileHover={{ x: 10 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span>{label}</span>
+                  </motion.a>
+                ))}
                 
                 {/* Get Started Button - Mobile */}
                 <motion.div
@@ -306,7 +279,7 @@ export default function Header() {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-    </motion.nav>
+      </nav>
+    </motion.header>
   )
 }

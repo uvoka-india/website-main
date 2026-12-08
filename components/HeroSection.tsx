@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Linkedin, ChevronDown, Award, BarChart2, Users, Shield, Star, Badge, Crown, Trophy, Target, TrendingUp } from "lucide-react";
 import Image from "next/image";

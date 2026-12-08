@@ -1,3 +1,5 @@
+"use client"
+
 import { ArrowRight, Linkedin, Mail, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -41,9 +43,9 @@ export function CTASection() {
                       <Mail className="h-4 w-4" />
                       srihita@uvoka.co.in
                     </a>
-                    <a href="tel:7702141838" className="flex items-center gap-2 hover:text-purple-100 transition-colors">
+                    <a href="tel:+917702141838" className="flex items-center gap-2 hover:text-purple-100 transition-colors">
                       <Phone className="h-4 w-4" />
-                      7702141838
+                      +91 77021 41838
                     </a>
                   </div>
                 </div>
