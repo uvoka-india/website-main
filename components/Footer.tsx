@@ -149,19 +149,37 @@ export default function Footer() {
                 className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
                 variants={linkVariants}
               >
-                Personal Branding
+                LinkedIn Personal Branding
               </motion.li>
-              <motion.li 
+              <motion.li
                 className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
                 variants={linkVariants}
               >
                 Company Branding
               </motion.li>
-              <motion.li 
+              <motion.li
+                className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
+                variants={linkVariants}
+              >
+                Employee Generated Content (EGC)
+              </motion.li>
+              <motion.li
+                className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
+                variants={linkVariants}
+              >
+                Instagram Personal Branding
+              </motion.li>
+              <motion.li
                 className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
                 variants={linkVariants}
               >
                 Lead Generation
+              </motion.li>
+              <motion.li
+                className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
+                variants={linkVariants}
+              >
+                Distribution
               </motion.li>
             </ul>
           </motion.div>

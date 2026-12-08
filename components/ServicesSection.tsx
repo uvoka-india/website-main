@@ -1,7 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { 
   UserPlus, Building2, Target, CheckCircle, 
-  TrendingUp, Award, BarChart3, Users, Globe, Zap,ChevronRight
+  TrendingUp, Award, BarChart3, Users, Globe, Zap, ChevronRight,
+  Instagram, Share2
 } from "lucide-react"
 import { useState, useRef } from "react"
 import { motion, useInView, useAnimation } from "framer-motion"
@@ -53,7 +54,7 @@ export default function ServicesSection() {
     },
     {
       id: 2,
-      title: "LinkedIn Company Page Branding",
+      title: "Company Branding",
       description: "We help build your company's brand along with yours, creating a cohesive presence that amplifies your personal authority.",
       icon: Building2,
       highlights: ["Brand Consistency", "Corporate Voice", "Team Alignment"],
@@ -62,12 +63,39 @@ export default function ServicesSection() {
     },
     {
       id: 3,
-      title: "LinkedIn Lead Generation",
+      title: "Employee Generated Content (EGC)",
+      description: "We turn your employees into your brand's most trusted voices, helping your team share authentic stories that expand your reach and credibility.",
+      icon: Users,
+      highlights: ["Employee Advocacy", "Authentic Reach", "Team Voices"],
+      gradient: "from-[#542267] to-purple-600",
+      accentIcon: TrendingUp
+    },
+    {
+      id: 4,
+      title: "Instagram Personal Branding",
+      description: "We build your personal brand on Instagram with content that shows the person behind the expertise and grows an engaged audience.",
+      icon: Instagram,
+      highlights: ["Reels & Carousels", "Audience Growth", "Visual Storytelling"],
+      gradient: "from-[#542267] to-pink-600",
+      accentIcon: TrendingUp
+    },
+    {
+      id: 5,
+      title: "Lead Generation",
       description: "We help build a sustainable pipeline for you through an organic and personalized outreach method that converts connections into opportunities.",
       icon: Target,
       highlights: ["Organic Growth", "Qualified Leads", "Personalized Outreach"],
       gradient: "from-[#542267] to-pink-600",
       accentIcon: BarChart3
+    },
+    {
+      id: 6,
+      title: "Distribution",
+      description: "We build distribution for your marketing end to end, from founder-led branding to company branding to EGC.",
+      icon: Share2,
+      highlights: ["Founder-Led Branding", "Company Branding", "EGC"],
+      gradient: "from-[#542267] to-indigo-600",
+      accentIcon: Globe
     }
   ];
 
@@ -104,7 +132,7 @@ export default function ServicesSection() {
             className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
             variants={itemVariants}
           >
-            Transforming LinkedIn profiles into powerful business assets through strategic branding and authentic engagement.
+            Building founders, companies and teams into powerful brands through strategic branding, authentic content and distribution.
           </motion.p>
         </motion.div>
 
