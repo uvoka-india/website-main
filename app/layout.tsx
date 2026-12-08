@@ -7,6 +7,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { JsonLd, organizationJsonLd } from "@/components/StructuredData"
 import { SITE_URL } from "@/lib/site"
+import CallToggle from "@/components/CallToggle"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -103,6 +104,7 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           {children}
+          <CallToggle />
         </ThemeProvider>
         <Analytics />
       </body>

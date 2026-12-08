@@ -120,10 +120,7 @@ export default function ResultsSection() {
           {stats.map((stat, index) => (
             <div
               key={index}
-              className={`group relative transform transition-all duration-700 ${
-                isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-              }`}
-              style={{ transitionDelay: `${index * 200}ms` }}
+              className="group relative"
             >
               <Card className="relative overflow-hidden border-0 shadow-lg hover:shadow-xl transition-all duration-500 group-hover:scale-105 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm">
                 <CardContent className="relative p-6 text-center">
@@ -139,7 +136,7 @@ export default function ResultsSection() {
                         duration={2000 + index * 500}
                       />
                     ) : (
-                      <span className="text-2xl md:text-3xl font-bold text-gray-400">0{stat.suffix}</span>
+                      <span className="text-2xl md:text-3xl font-bold text-[#6c2c80] dark:text-white">{stat.value}{stat.suffix}</span>
                     )}
                   </div>
                   

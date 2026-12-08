@@ -1,5 +1,5 @@
 import { HelpCircle, ChevronDown } from "lucide-react"
-import { FAQS, SITE_UPDATED } from "@/lib/site"
+import { FAQS } from "@/lib/site"
 
 // Server-rendered with native <details>, so every answer is in the raw HTML for agents and crawlers.
 export default function FAQSection() {
@@ -37,10 +37,6 @@ export default function FAQSection() {
             </details>
           ))}
         </div>
-
-        <p className="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
-          Answers current as of <time dateTime={SITE_UPDATED}>{SITE_UPDATED}</time>.
-        </p>
       </div>
     </section>
   )
