@@ -106,9 +106,9 @@ export default function HeroSection() {
               className="grid grid-cols-3 gap-6 max-w-3xl mx-auto"
               variants={itemVariants}
             >
-              <StatBox value="50M+" label="Organic Views" icon={<BarChart2 />} />
-              <StatBox value="25+" label="Clients Served" icon={<Users />} />
-              <StatBox value="7+" label="Countries" icon={<Award />} />
+              <StatBox value="100M+" label="Organic Views" icon={<BarChart2 />} />
+              <StatBox value="200+" label="Clients Served" icon={<Users />} />
+              <StatBox value="India, USA, UAE, Africa" label="Countries" icon={<Award />} compact />
             </motion.div>
             
             {/* CTA Section */}
@@ -141,7 +141,7 @@ export default function HeroSection() {
   );
 }
 
-function StatBox({ value, label, icon }: { value: string; label: string; icon?: React.ReactNode }) {
+function StatBox({ value, label, icon, compact }: { value: string; label: string; icon?: React.ReactNode; compact?: boolean }) {
   return (
     <motion.div 
       className="flex flex-col items-center p-6 rounded-xl bg-white/80 dark:bg-purple-900/40 backdrop-blur-md border border-purple-100/50 dark:border-purple-500/50 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
@@ -151,7 +151,7 @@ function StatBox({ value, label, icon }: { value: string; label: string; icon?: 
       }}
     >
       {icon && <div className="text-[#542267] dark:text-purple-200 mb-3">{icon}</div>}
-      <div className="text-2xl font-bold text-[#542267] dark:text-purple-200 mb-2">{value}</div>
+      <div className={`${compact ? "text-sm sm:text-lg leading-snug" : "text-2xl"} font-bold text-center text-[#542267] dark:text-purple-200 mb-2`}>{value}</div>
       <div className="text-sm text-gray-600 dark:text-purple-100 text-center">{label}</div>
     </motion.div>
   );
