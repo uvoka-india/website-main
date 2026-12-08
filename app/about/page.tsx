@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import { JsonLd, webPageJsonLd } from "@/components/StructuredData"
-import { FAQS, ORG, SERVICES, SITE_UPDATED } from "@/lib/site"
+import { FAQS, ORG, SERVICES, SITE_UPDATED, TEAM } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "About UVOKA | LinkedIn Personal Branding Agency in Hyderabad, India",
@@ -19,17 +19,7 @@ export const metadata: Metadata = {
   },
 }
 
-const team = [
-  { name: "Srihita Vanguri", role: "Founder & CEO", linkedin: "https://www.linkedin.com/in/srihitavanguri/" },
-  { name: "Mihika Mathur", role: "Content Strategist", linkedin: "https://www.linkedin.com/in/mihikamathur99/" },
-  { name: "Rupali Kala", role: "Content Writer", linkedin: "https://www.linkedin.com/in/rupalikala/" },
-  { name: "Snigdha Mohapatra", role: "Graphic Designer", linkedin: "https://www.linkedin.com/in/snigdhamohapatra7816/" },
-  {
-    name: "Manisha Mandal",
-    role: "Community Manager",
-    linkedin: "https://www.linkedin.com/in/manishamandalpersonalbrandingstrategist/",
-  },
-]
+const team = TEAM
 
 const h2 = "text-2xl sm:text-3xl font-bold text-[#6c2c80] dark:text-purple-200 mt-12 mb-4"
 const p = "text-gray-700 dark:text-gray-300 leading-relaxed mb-4"

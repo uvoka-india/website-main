@@ -1,6 +1,37 @@
-import { FAQS, ORG, SERVICES, SITE_PUBLISHED, SITE_UPDATED, SITE_URL } from "@/lib/site"
+import { FAQS, ORG, PRESS, SERVICES, SITE_PUBLISHED, SITE_UPDATED, SITE_URL, type Service } from "@/lib/site"
 
 const orgId = `${SITE_URL}/#organization`
+
+function serviceNode(s: Service) {
+  return {
+    "@type": "Service",
+    "@id": `${SITE_URL}/services/${s.slug}#service`,
+    name: s.name,
+    serviceType: s.name,
+    description: s.description,
+    url: `${SITE_URL}/services/${s.slug}`,
+    provider: { "@id": orgId },
+    areaServed: "Worldwide",
+    audience: { "@type": "Audience", audienceType: s.forWho.join("; ") },
+  }
+}
+
+export function serviceJsonLd(s: Service) {
+  return { "@context": "https://schema.org", ...serviceNode(s) }
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: `${SITE_URL}${it.path}`,
+    })),
+  }
+}
 
 export function organizationJsonLd() {
   return {
@@ -54,10 +85,18 @@ export function organizationJsonLd() {
           name: "UVOKA services",
           itemListElement: SERVICES.map((s) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: s.name, description: s.description, provider: { "@id": orgId } },
+            itemOffered: { "@id": `${SITE_URL}/services/${s.slug}#service` },
           })),
         },
+        subjectOf: PRESS.map((p) => ({
+          "@type": "NewsArticle",
+          headline: p.title,
+          url: p.url,
+          publisher: { "@type": "Organization", name: p.outlet },
+          ...(p.date ? { datePublished: p.date } : {}),
+        })),
       },
+      ...SERVICES.map((s) => serviceNode(s)),
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
@@ -72,12 +111,12 @@ export function organizationJsonLd() {
   }
 }
 
-export function faqJsonLd() {
+export function faqJsonLd(faqs: { q: string; a: string }[] = FAQS) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     dateModified: SITE_UPDATED,
-    mainEntity: FAQS.map((f) => ({
+    mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },

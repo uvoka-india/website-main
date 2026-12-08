@@ -5,7 +5,7 @@ import { Linkedin, Mail, ArrowRight, ExternalLink, Shield, FileCheck } from "luc
 import Image from "next/image"
 import { motion, useInView, useAnimation } from "framer-motion"
 import { useRef, useEffect } from "react"
-import { SITE_UPDATED } from "@/lib/site"
+import { SERVICES, SITE_UPDATED } from "@/lib/site"
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
@@ -125,7 +125,8 @@ export default function Footer() {
             <ul className="space-y-2 sm:space-y-3">
               {[
                 { href: "/#home", label: "Home" },
-                { href: "/#services", label: "Services" },
+                { href: "/services", label: "Services" },
+                { href: "/results", label: "Results" },
                 { href: "/about", label: "About UVOKA" },
                 { href: "/#faq", label: "FAQ" },
                 { href: "/#contact-section", label: "Contact" },
@@ -146,42 +147,13 @@ export default function Footer() {
           >
             <h4 className="text-base sm:text-lg font-semibold text-purple-100 mb-4 sm:mb-6 pb-2 border-b border-purple-500/30">Our Services</h4>
             <ul className="space-y-2 sm:space-y-3">
-              <motion.li 
-                className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
-                variants={linkVariants}
-              >
-                LinkedIn Personal Branding
-              </motion.li>
-              <motion.li
-                className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
-                variants={linkVariants}
-              >
-                Company Branding
-              </motion.li>
-              <motion.li
-                className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
-                variants={linkVariants}
-              >
-                Employee Generated Content (EGC)
-              </motion.li>
-              <motion.li
-                className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
-                variants={linkVariants}
-              >
-                Instagram Personal Branding
-              </motion.li>
-              <motion.li
-                className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
-                variants={linkVariants}
-              >
-                Lead Generation
-              </motion.li>
-              <motion.li
-                className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors"
-                variants={linkVariants}
-              >
-                Distribution
-              </motion.li>
+              {SERVICES.map((s) => (
+                <motion.li key={s.slug} variants={linkVariants}>
+                  <a href={`/services/${s.slug}`} className="text-sm sm:text-base text-purple-200 hover:text-purple-100 transition-colors">
+                    {s.name}
+                  </a>
+                </motion.li>
+              ))}
             </ul>
           </motion.div>
           

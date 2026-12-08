@@ -177,6 +177,12 @@ export default function ResultsSection() {
             Ready to Transform Your LinkedIn?
             <Rocket className="h-4 w-4" />
           </a>
+          <a
+            href="/results"
+            className="ml-4 inline-flex items-center px-6 py-3 rounded-full border border-[#6c2c80] text-[#6c2c80] dark:text-purple-200 dark:border-purple-300 font-semibold hover:bg-[#6c2c80]/10 transition-colors"
+          >
+            See client results and case studies
+          </a>
         </div>
       </div>
     </section>

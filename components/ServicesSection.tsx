@@ -8,6 +8,7 @@ import {
 } from "lucide-react"
 import { useState, useRef } from "react"
 import { motion, useInView, useAnimation } from "framer-motion"
+import { SERVICES } from "@/lib/site"
 
 export default function ServicesSection() {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
@@ -188,6 +189,13 @@ export default function ServicesSection() {
                   <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
                     {service.description}
                   </p>
+                  <a
+                    href={`/services/${SERVICES.find((s) => s.name === service.title)?.slug ?? ""}`}
+                    className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-[#6c2c80] dark:text-purple-300 hover:underline"
+                  >
+                    Learn more about {service.title}
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
                   
                   
 
