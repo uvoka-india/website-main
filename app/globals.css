@@ -103,3 +103,19 @@ html {
     transform: translateY(-20px) translateX(33.33%);
   }
 }
+
+/* Trusted-by logo line: one continuous strip, transform-only so it stays cheap */
+@keyframes logo-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.logo-marquee {
+  animation: logo-marquee 45s linear infinite;
+}
+.logo-marquee-wrap:hover .logo-marquee {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee { animation: none; }
+  .logo-marquee-wrap { overflow-x: auto; }
+}

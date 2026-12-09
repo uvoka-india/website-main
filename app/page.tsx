@@ -1,6 +1,7 @@
 import Header from "@/components/Header"
 import HeroSection from "@/components/HeroSection"
 import TrustBar from "@/components/TrustBar"
+import TrustedBySection from "@/components/TrustedBySection"
 import ResultsSection from "@/components/ResultsSection"
 import FavikonSection from "@/components/FavikonSection"
 import TestimonialsSection from "@/components/TestimonialsSection"
@@ -22,6 +23,7 @@ export default function UvokaWebsite() {
       <Header />
       <main id="main">
         <HeroSection />
+        <TrustedBySection />
         <TrustBar />
         <ResultsSection />
         <FavikonSection />
