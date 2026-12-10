@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import PageShell, { Breadcrumbs, ContactCta, Updated, prose } from "@/components/PageShell"
 import { JsonLd, breadcrumbJsonLd, webPageJsonLd } from "@/components/StructuredData"
+import CaseStudyStrip from "@/components/CaseStudyStrip"
 import { CASE_STUDIES, FAVIKON_RANKINGS, PRESS, STATS } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -57,6 +58,7 @@ export default function ResultsPage() {
       </div>
 
       <h2 className={prose.h2}>Client case studies</h2>
+      <CaseStudyStrip />
       {CASE_STUDIES.map((c) => (
         <section key={c.name} aria-label={c.name} className="mb-8">
           <h3 className={prose.h3}>
